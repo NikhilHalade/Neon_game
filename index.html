@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Neon Dash (Prototype)</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- DOM/CSS UI overlays sit above the canvas. Only one "screen" is visible at a time. -->
+      <div id="ui-layer">
+
+        <!-- BOOT -->
+        <section id="screen-boot" class="screen">
+          <div class="loader-dot"></div>
+          <p class="boot-text">LOADING</p>
+        </section>
+
+        <!-- MAIN MENU -->
+        <section id="screen-menu" class="screen hidden">
+          <h1 class="title">NEON DASH</h1>
+          <p class="subtitle">prototype build</p>
+          <button id="btn-start" class="btn-primary">START</button>
+          <p class="high-score-line">BEST: <span id="menu-high-score">0</span></p>
+          <p class="hint">SPACE / TAP to jump &nbsp;·&nbsp; SHIFT / DASH BUTTON to dash</p>
+          <p class="hint">` (backtick) toggles debug overlay</p>
+        </section>
+
+        <!-- PLAYING HUD -->
+        <section id="screen-hud" class="screen hidden">
+          <div class="hud-top">
+            <span id="hud-score">0</span>
+          </div>
+          <button id="btn-pause" class="btn-icon" aria-label="Pause">II</button>
+        </section>
+
+        <!-- PAUSE OVERLAY -->
+        <section id="screen-pause" class="screen hidden">
+          <h2 class="title-sm">PAUSED</h2>
+          <button id="btn-resume" class="btn-primary">RESUME</button>
+        </section>
+
+        <!-- GAME OVER -->
+        <section id="screen-gameover" class="screen hidden">
+          <h2 class="title-sm">GAME OVER</h2>
+          <p id="death-reason" class="death-reason"></p>
+          <p class="score-line">SCORE: <span id="final-score">0</span></p>
+          <p class="high-score-line">BEST: <span id="final-high-score">0</span></p>
+          <p id="new-best-badge" class="new-best hidden">NEW BEST!</p>
+          <button id="btn-restart" class="btn-primary">RETRY</button>
+        </section>
+
+      </div>
+
+      <!-- Near-miss / combo popups float above everything, independent of screen state. -->
+      <div id="near-miss-layer"></div>
+
+      <!-- Dash cooldown meter, visible only during PLAYING. -->
+      <div id="dash-meter-wrap" class="hidden">
+        <div id="dash-meter-fill"></div>
+      </div>
+
+      <!-- Debug overlay - toggled with backtick, hidden by default. -->
+      <div id="debug-panel" class="hidden">
+        <div>speed: <span id="debug-speed">0</span></div>
+        <div>phase: <span id="debug-phase">-</span></div>
+        <div>pattern: <span id="debug-pattern">-</span></div>
+        <div>dash cd: <span id="debug-dash-cd">0</span>s</div>
+        <div>combo: <span id="debug-combo">0</span></div>
+      </div>
+
+      <!-- Mobile touch controls -->
+      <div id="touch-zone"></div>
+      <button id="dash-button" class="hidden" aria-label="Dash">DASH</button>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
